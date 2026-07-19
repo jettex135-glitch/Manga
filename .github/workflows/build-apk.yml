@@ -1,0 +1,76 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    name: Build APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip unzip autoconf automake libtool pkg-config build-essential zlib1g-dev libssl-dev git
+
+      - name: Setup Android SDK and NDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 33
+          ndk: 25.2.9519653
+          components: build-tools;33.0.2,platform-tools
+          license-accept: android-sdk-license
+
+      - name: Install Python tooling
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install --upgrade cython buildozer
+
+      - name: Build APK with Buildozer
+        working-directory: imperial_reader/imperial_reader
+        run: |
+          python -m buildozer android debug --verbose
+
+      - name: Find generated APK
+        id: find-apk
+        run: |
+          apk=$(find imperial_reader/imperial_reader/bin -name '*.apk' | head -n 1)
+          echo "APK_PATH=$apk" >> $GITHUB_OUTPUT
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: imperialreader-apk
+          path: ${{ steps.find-apk.outputs.APK_PATH }}
+
+      - name: Create GitHub release
+        id: create_release
+        uses: ncipollo/release-action@v1
+        with:
+          tag: release-${{ github.run_number }}
+          name: Imperial Reader APK ${{ github.run_number }}
+          body: |
+            Build triggered by ${{ github.event_name }} on branch ${{ github.ref_name }}.
+            Commit: ${{ github.sha }}
+          draft: false
+          prerelease: false
+
+      - name: Upload APK to release
+        uses: ncipollo/upload-release-asset@v1
+        with:
+          tag: release-${{ github.run_number }}
+          asset_path: ${{ steps.find-apk.outputs.APK_PATH }}
+          asset_name: imperialreader.apk
+          asset_content_type: application/vnd.android.package-archive

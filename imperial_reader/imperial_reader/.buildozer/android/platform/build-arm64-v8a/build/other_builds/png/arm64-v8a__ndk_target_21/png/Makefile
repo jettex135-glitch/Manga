@@ -557,23 +557,23 @@ distcleancheck_listfiles = find . -type f -print
 
 #distribute headers in /usr/include/libpng/*
 pkgincludedir = $(includedir)/$(PNGLIB_BASENAME)
-ACLOCAL = ${SHELL} /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing aclocal-1.16
+ACLOCAL = ${SHELL} /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing aclocal-1.16
 AMTAR = $${TAR-tar}
 AM_DEFAULT_VERBOSITY = 1
-AR = /root/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar
+AR = /root/.buildozer/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar
 AS = as
-AUTOCONF = ${SHELL} /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing autoconf
-AUTOHEADER = ${SHELL} /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing autoheader
-AUTOMAKE = ${SHELL} /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing automake-1.16
+AUTOCONF = ${SHELL} /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing autoconf
+AUTOHEADER = ${SHELL} /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing autoheader
+AUTOMAKE = ${SHELL} /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing automake-1.16
 AWK = mawk
-CC = /usr/bin/ccache /root/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC
-CCAS = /usr/bin/ccache /root/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC
+CC = /usr/bin/ccache /root/.buildozer/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC
+CCAS = /usr/bin/ccache /root/.buildozer/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC
 CCASDEPMODE = depmode=gcc3
 CCASFLAGS = -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC
 CCDEPMODE = depmode=gcc3
 CFLAGS = -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC
-CPP = /usr/bin/ccache /root/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC -E
-CPPFLAGS = -DANDROID -I/root/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include -I/home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/include/python3.14
+CPP = /usr/bin/ccache /root/.buildozer/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC -E
+CPPFLAGS = -DANDROID -I/root/.buildozer/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include -I/home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/python3/arm64-v8a__ndk_target_21/python3/android-build/android-root/include/python3.14
 CYGPATH_W = echo
 DEFS = -DHAVE_CONFIG_H
 DEPDIR = .deps
@@ -583,7 +583,7 @@ DEPDIR = .deps
 # checks input tokens for validity - effectively it performs part of the ANSI-C
 # parsing - and therefore fails with the .df files.  configure.ac has special
 # checks for this and sets DFNCPP appropriately.
-DFNCPP = /usr/bin/ccache /root/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC -E
+DFNCPP = /usr/bin/ccache /root/.buildozer/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-linux-android21 -fomit-frame-pointer -march=armv8-a -fPIC -E
 DLLTOOL = false
 DSYMUTIL = 
 DUMPBIN = :
@@ -599,8 +599,8 @@ INSTALL_DATA = ${INSTALL} -m 644
 INSTALL_PROGRAM = ${INSTALL}
 INSTALL_SCRIPT = ${INSTALL}
 INSTALL_STRIP_PROGRAM = $(install_sh) -c -s
-LD = /root/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/ld
-LDFLAGS =   -L/home/user/app/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/imperialreader/arm64-v8a
+LD = /root/.buildozer/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/ld
+LDFLAGS =   -L/home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/libs_collections/imperialreader/arm64-v8a
 LIBOBJS =  ${LIBOBJDIR}strtod$U.o
 LIBS = -lm -lz -lm 
 LIBTOOL = $(SHELL) $(top_builddir)/libtool
@@ -609,7 +609,7 @@ LN_S = ln -s
 LTLIBOBJS =  ${LIBOBJDIR}strtod$U.lo
 LT_SYS_LIBRARY_PATH = 
 MAINT = #
-MAKEINFO = ${SHELL} /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing makeinfo
+MAKEINFO = ${SHELL} /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/missing makeinfo
 MANIFEST_TOOL = :
 MKDIR_P = ./install-sh -c -d
 NM = nm
@@ -637,17 +637,17 @@ PNGLIB_VERSION = 1.6.37
 PNG_COPTS = 
 PNG_PREFIX = 
 POW_LIB = -lm
-RANLIB = /root/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ranlib
+RANLIB = /root/.buildozer/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ranlib
 SED = /usr/bin/sed
 SET_MAKE = 
 SHELL = /bin/bash
-STRIP = /root/.buildozer/android/platform/android-ndk-r25b/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip --strip-unneeded
+STRIP = /root/.buildozer/android/platform/android-ndk-r28c/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip --strip-unneeded
 SYMBOL_PREFIX = 
 VERSION = 1.6.37
-abs_builddir = /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png
-abs_srcdir = /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png
-abs_top_builddir = /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png
-abs_top_srcdir = /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png
+abs_builddir = /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png
+abs_srcdir = /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png
+abs_top_builddir = /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png
+abs_top_srcdir = /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png
 ac_ct_AR = 
 ac_ct_CC = 
 ac_ct_DUMPBIN = link -dump
@@ -679,7 +679,7 @@ host_vendor = unknown
 htmldir = ${docdir}
 includedir = ${prefix}/include
 infodir = ${datarootdir}/info
-install_sh = ${SHELL} /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/install-sh
+install_sh = ${SHELL} /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/install-sh
 libdir = ${exec_prefix}/lib
 libexecdir = ${exec_prefix}/libexec
 localedir = ${datarootdir}/locale
@@ -692,7 +692,7 @@ pdfdir = ${docdir}
 # pkg-config stuff, note that libpng.pc is always required in order
 # to get the correct library
 pkgconfigdir = ${libdir}/pkgconfig
-prefix = /home/user/app/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/install
+prefix = /home/user/hostcwd/.buildozer/android/platform/build-arm64-v8a/build/other_builds/png/arm64-v8a__ndk_target_21/png/install
 program_transform_name = s,x,x,
 psdir = ${docdir}
 sbindir = ${exec_prefix}/sbin
