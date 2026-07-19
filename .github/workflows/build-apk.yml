@@ -32,7 +32,9 @@ jobs:
       - name: Install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y zip unzip autoconf automake libtool pkg-config build-essential zlib1g-dev libssl-dev libffi-dev python3-dev git
+          sudo apt-get install -y \
+            zip unzip autoconf automake libtool libtool-bin autoconf-archive \
+            pkg-config build-essential zlib1g-dev libssl-dev libffi-dev python3-dev git
 
       - name: Setup Android SDK and NDK
         uses: android-actions/setup-android@v3
@@ -49,7 +51,10 @@ jobs:
 
       - name: Build APK with Buildozer
         working-directory: imperial_reader/imperial_reader
+        env:
+          ACLOCAL_PATH: /usr/share/aclocal
         run: |
+          export PATH="$PATH:/usr/bin"
           python -m buildozer android debug --verbose
 
       - name: Find generated APK
